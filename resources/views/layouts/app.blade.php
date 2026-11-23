@@ -21,8 +21,8 @@
     <style>
         :root {
             --bg-body: #F4F7FE;
-            --sidebar-bg: #FFFFFF;
-            --sidebar-border: #E2E8F0;
+            --sidebar-bg: #172536;
+            --sidebar-border: rgba(170, 183, 199, .14);
             --primary-color: #0284C7;
             --primary-hover: #0369A1;
             --text-main: #1E293B;
@@ -35,22 +35,28 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-body); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
 
         /* Sidebar Styling */
-        .sidebar { width: 280px; background-color: var(--sidebar-bg); display: flex; flex-direction: column; border-right: 1px solid var(--sidebar-border); box-shadow: 2px 0 10px rgba(0,0,0,0.01); transition: transform 0.3s ease; z-index: 100; }
-        .sidebar-brand { padding: 25px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-color); }
-        .brand-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #0284C7, #0369A1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 12px rgba(2,132,199,0.25); }
-        .brand-text h1 { color: #0F172A; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
-        .brand-text span { color: var(--primary-color); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .sidebar { flex: 0 0 260px; width: 260px; min-width: 260px; height: 100vh; background-color: var(--sidebar-bg); display: flex; flex-direction: column; border-right: 1px solid var(--sidebar-border); transition: transform 0.3s ease; z-index: 100; }
+        .sidebar-brand { min-height: 88px; padding: 20px 22px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--sidebar-border); }
+        .brand-icon { width: 46px; height: 46px; flex: 0 0 46px; background: #203c59; border: 1px solid rgba(96,165,250,.18); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .brand-icon img { display: block; width: 34px; height: 34px; object-fit: contain; }
+        .brand-text h1 { color: #F8FAFC; font-size: 15px; font-weight: 600; letter-spacing: .35px; }
+        .brand-text span { display: block; margin-top: 3px; color: #AAB7C7; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.05px; }
 
-        .sidebar-menu { padding: 20px 15px; flex: 1; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
-        .menu-label { font-size: 11px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; margin: 15px 10px 8px 10px; }
-        .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: #475569; text-decoration: none; border-radius: 10px; font-weight: 500; font-size: 13.5px; transition: all 0.2s ease; }
-        .nav-link:hover { background: #F1F5F9; color: var(--primary-color); }
-        .nav-link.active { background: #E0F2FE; color: #0369A1; font-weight: 700; }
-        .nav-link span.icon { font-size: 16px; }
+        .sidebar-menu { padding: 17px 13px; flex: 1; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+        .menu-label { font-size: 10px; font-weight: 700; color: #8293A8; text-transform: uppercase; letter-spacing: 1.1px; margin: 13px 10px 5px; }
+        .nav-link { position: relative; display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 10px 12px; color: #C1CBD7; text-decoration: none; border-radius: 8px; font-weight: 500; font-size: 13.5px; transition: color .22s ease, background-color .22s ease; }
+        .nav-link:hover { background: rgba(255,255,255,.07); color: #FFFFFF; }
+        .nav-link.active { background: #243C57; color: #FFFFFF; font-weight: 600; }
+        .nav-link.active::before { position: absolute; content: ''; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: #60A5FA; }
+        .nav-link .icon { display: inline-flex; flex: 0 0 20px; width: 20px; height: 20px; align-items: center; justify-content: center; color: #AAB7C7; transition: color .22s ease; }
+        .nav-link .icon svg, .btn-logout .icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .nav-link:hover .icon, .nav-link.active .icon { color: #FFFFFF; }
 
-        .sidebar-footer { padding: 15px 20px; border-top: 1px solid var(--border-color); background: #FAFAFA; }
-        .btn-logout { width: 100%; background: #FEF2F2; color: #DC2626; border: 1px solid #FEE2E2; padding: 10px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; text-decoration: none; }
-        .btn-logout:hover { background: #DC2626; color: #FFFFFF; }
+        .sidebar-footer { padding: 13px; border-top: 1px solid var(--sidebar-border); background: transparent; }
+        .btn-logout { width: 100%; background: transparent; color: #C1CBD7; border: 1px solid transparent; padding: 10px 12px; border-radius: 8px; font-weight: 500; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 12px; transition: background-color .2s ease, color .2s ease; text-decoration: none; }
+        .btn-logout .icon { display: inline-flex; flex: 0 0 20px; width: 20px; height: 20px; align-items: center; justify-content: center; color: #AAB7C7; }
+        .btn-logout:hover { background: #243C57; color: #FFFFFF; }
+        .btn-logout:hover .icon { color: #FFFFFF; }
 
         /* Main Content Wrapper */
         .main-wrapper { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; width: 100%; }
@@ -81,8 +87,8 @@
 
         /* RESPONSIVE MEDIA QUERIES */
         @media (max-width: 992px) {
-            .sidebar { position: fixed; top: 0; left: -280px; height: 100vh; transition: left 0.3s ease; }
-            .sidebar.show { left: 0; }
+            .sidebar { position: fixed; top: 0; left: 0; height: 100vh; transform: translateX(-100%); transition: transform 0.3s ease; }
+            .sidebar.show { transform: translateX(0); }
             .sidebar-backdrop.show { display: block; }
             .hamburger-btn { display: flex; }
             .mobile-logout-btn { display: flex; }
@@ -135,10 +141,10 @@
     <!-- Sidebar -->
     <div class="sidebar" id="appSidebar">
         <div class="sidebar-brand">
-            <div class="brand-icon">⚓</div>
+            <div class="brand-icon"><img src="{{ asset('images/logo.png') }}" alt="Logo Kementerian Perhubungan"></div>
             <div class="brand-text">
                 <h1>SIM ARSIP</h1>
-                <span>Kemenhub Laut</span>
+                <span>KEMENHUB LAUT</span>
             </div>
         </div>
 
@@ -146,26 +152,26 @@
             @if(auth()->check() && in_array(auth()->user()->role, ['admin', 'super_admin', 'admin_divisi', 'verifikator'], true))
                 <div class="menu-label">Menu Utama</div>
                 @if(in_array(auth()->user()->role, ['admin', 'super_admin', 'admin_divisi'], true))
-                    <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><span class="icon">📊</span> Dasbor Admin</a>
-                    <a href="{{ route('admin.arsip.index') }}" class="nav-link {{ request()->routeIs('admin.arsip.*') ? 'active' : '' }}"><span class="icon">📁</span> Kelola Arsip</a>
-                    <a href="{{ route('admin.aktivitas') }}" class="nav-link {{ request()->routeIs('admin.aktivitas') ? 'active' : '' }}"><span class="icon">🕒</span> Riwayat Aktivitas</a>
+                    <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span> Dasbor Admin</a>
+                    <a href="{{ route('admin.arsip.index') }}" class="nav-link {{ request()->routeIs('admin.arsip.*') ? 'active' : '' }}"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 7V5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2M9 14h6"/></svg></span> Kelola Arsip</a>
+                    <a href="{{ route('admin.aktivitas') }}" class="nav-link {{ request()->routeIs('admin.aktivitas') ? 'active' : '' }}"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg></span> Riwayat Aktivitas</a>
                 @endif
                 <a href="{{ route('admin.permohonan.index') }}" class="nav-link {{ request()->routeIs('admin.permohonan.*') ? 'active' : '' }}">
-                    <span class="icon">✅</span> Persetujuan Arsip
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/><path d="M9 3h6v4H9zM8 14l2.5 2.5L16 11"/></svg></span> Persetujuan Arsip
                 </a>
 
                 @if(in_array(auth()->user()->role, ['admin', 'super_admin'], true))
                     <div class="menu-label">Sistem</div>
-                    <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"><span class="icon">👥</span> Manajemen Pengguna</a>
-                    <a href="{{ route('admin.kategori.index') }}" class="nav-link {{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}"><span class="icon">🏷️</span> Kategori & Klasifikasi</a>
+                    <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm6-3a4 4 0 0 1 0 7m6 6v-2a4 4 0 0 0-3-3.87"/></svg></span> Manajemen Pengguna</a>
+                    <a href="{{ route('admin.kategori.index') }}" class="nav-link {{ request()->routeIs('admin.kategori.*') ? 'active' : '' }}"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m20.6 13.4-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1"/></svg></span> Kategori & Klasifikasi</a>
                 @endif
             @else
                 <div class="menu-label">Portal Pegawai</div>
                 <a href="{{ route('pegawai.dashboard') }}" class="nav-link {{ request()->routeIs('pegawai.dashboard') ? 'active' : '' }}">
-                    <span class="icon">📊</span> Dasbor Pegawai
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span> Dasbor Pegawai
                 </a>
                 <a href="{{ route('pegawai.arsip.index') }}" class="nav-link {{ request()->routeIs('pegawai.arsip.*') ? 'active' : '' }}">
-                    <span class="icon">🔍</span> Cari & Unduh Arsip
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4m-5-8v6m-3-3h6"/></svg></span> Cari & Unduh Arsip
                 </a>
             @endif
         </div>
@@ -174,7 +180,7 @@
             <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
                 @csrf
                 <button type="submit" class="btn-logout">
-                    <span>🚪</span> Keluar Sistem
+                    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg></span> Keluar Sistem
                 </button>
             </form>
         </div>

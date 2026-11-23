@@ -13,7 +13,7 @@
 .pegawai-dashboard-page .main-wrapper { min-width: 0; }
 .pegawai-dashboard-page .content-area { background: var(--dash-bg); }
 .pegawai-dashboard-page .content-area > .pegawai-dashboard { width: 100%; max-width: 1680px; margin: 0 auto; padding: 0; border: 0; border-radius: 0; background: transparent; }
-.pegawai-dashboard-page .sidebar { flex: 0 0 280px; }
+.pegawai-dashboard-page .sidebar { flex: 0 0 260px; }
 .pegawai-dashboard-page .top-navbar { flex: 0 0 70px; }
 .pegawai-dashboard-page .topbar-icon-button,
 .pegawai-dashboard-page .profile-trigger { width: auto; min-height: 38px; padding: 0; border: 0; color: #475569; background: transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -61,12 +61,14 @@
 .pegawai-dashboard-page .sidebar-backdrop { cursor: pointer; }
 
 html.dark .pegawai-dashboard-page { --dash-bg: #0b1220; --dash-panel: #111c2e; --dash-text: #e5edf8; --dash-muted: #9aabc2; --dash-line: #26354b; --dash-soft: #18263b; --dash-blue: #60a5fa; --dash-shadow: 0 10px 28px rgba(0, 0, 0, .18); color-scheme: dark; }
-html.dark .pegawai-dashboard-page .sidebar { background: #0d1829; border-color: #26354b; }
-html.dark .pegawai-dashboard-page .sidebar-brand, html.dark .pegawai-dashboard-page .sidebar-footer { border-color: #26354b; background: #101d30; }
+html.dark .pegawai-dashboard-page .sidebar { background: #172536; border-color: rgba(170, 183, 199, .14); }
+html.dark .pegawai-dashboard-page .sidebar-brand, html.dark .pegawai-dashboard-page .sidebar-footer { border-color: rgba(170, 183, 199, .14); background: transparent; }
 html.dark .pegawai-dashboard-page .brand-text h1, html.dark .pegawai-dashboard-page .user-meta h4 { color: #e5edf8; }
-html.dark .pegawai-dashboard-page .nav-link { color: #b7c6da; }
-html.dark .pegawai-dashboard-page .nav-link:hover { color: #93c5fd; background: #17263d; }
-html.dark .pegawai-dashboard-page .nav-link.active { color: #bfdbfe; background: #163257; }
+html.dark .pegawai-dashboard-page .nav-link { color: #C1CBD7; }
+html.dark .pegawai-dashboard-page .nav-link:hover { color: #fff; background: rgba(255,255,255,.07); }
+html.dark .pegawai-dashboard-page .nav-link.active { color: #fff; background: #243C57; }
+html.dark .pegawai-dashboard-page .nav-link .icon { color: #AAB7C7; }
+html.dark .pegawai-dashboard-page .nav-link:hover .icon, html.dark .pegawai-dashboard-page .nav-link.active .icon { color: #fff; }
 html.dark .pegawai-dashboard-page .top-navbar { border-color: #26354b; background: #111c2e; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
 html.dark .pegawai-dashboard-page .navbar-title, html.dark .pegawai-dashboard-page .user-meta p { color: #9aabc2; }
 html.dark .pegawai-dashboard-page .content-area { background: var(--dash-bg); }
