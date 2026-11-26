@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Pengguna - SIM Arsip')
+@section('title', 'Edit Pengguna - ARUNA')
 
 @section('content')
 <div style="max-width:720px;margin:0 auto;background:#fff;padding:28px;border:1px solid #E2E8F0;border-radius:12px">

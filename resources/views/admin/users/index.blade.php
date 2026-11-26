@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Manajemen Pengguna - SIM Arsip')
+@section('title', 'Manajemen Pengguna - ARUNA')
 
 @section('content')
 <style>

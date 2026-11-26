@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Admin - SIM Arsip Kementerian Perhubungan Laut')
+@section('title', 'Dasbor Admin · ARUNA')
 
 @push('styles')
     @vite(['resources/css/admin-dashboard.css', 'resources/js/admin-dashboard.js'])

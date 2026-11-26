@@ -311,6 +311,11 @@ html[data-theme="light"] .login-page .theme-icon--sun { display: block; }
 .login-page .brand-name { color: var(--login-text); font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: .18px; }
 .login-page .brand-name span { display: block; margin-bottom: 3px; color: var(--login-gold); font-size: 9px; font-weight: 700; letter-spacing: 1.65px; }
 
+.login-page .product-brand { display: flex; flex-direction: column; align-items: center; margin: -13px 0 17px; text-align: center; }
+.login-page .product-brand-name { color: var(--login-text); font-size: 27px; font-weight: 800; letter-spacing: 5px; line-height: 1.1; }
+.login-page .product-brand-expansion { margin-top: 5px; color: var(--login-gold); font-size: 8px; font-weight: 700; letter-spacing: 1.75px; }
+.login-page .product-brand-tagline { margin-top: 5px; color: var(--login-muted); font-size: 10px; font-weight: 500; letter-spacing: .25px; }
+
 .login-page .eyebrow { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--login-gold); font-size: 9px; font-weight: 700; letter-spacing: 1.65px; text-align: center; }
 .login-page .eyebrow::before,
 .login-page .eyebrow::after { width: 33px; height: 1px; background: linear-gradient(90deg, transparent, var(--login-gold-soft)); content: ""; }
@@ -379,6 +384,7 @@ html[data-theme="light"] .login-page .btn-spinner { border-color: rgba(255, 255,
     .login-page .login-card { padding: 39px 25px 25px; border-radius: 26px; }
     .login-page .theme-toggle { top: 13px; right: 13px; }
     .login-page .brand { margin-bottom: 23px; padding-top: 16px; }
+    .login-page .product-brand { margin-top: -10px; margin-bottom: 15px; }
     .login-page .form-header h1 { font-size: 30px; }
     .login-page .login-aurora { width: 145vw; filter: blur(55px); }
 }
@@ -389,6 +395,8 @@ html[data-theme="light"] .login-page .btn-spinner { border-color: rgba(255, 255,
     .login-page .theme-toggle { min-height: 31px; padding: 0 8px; font-size: 9px; }
     .login-page .form-options { font-size: 10px; }
     .login-page .brand-name { font-size: 12px; }
+    .login-page .product-brand-name { font-size: 24px; }
+    .login-page .product-brand-expansion { font-size: 7px; letter-spacing: 1.35px; }
 }
 
 @media (max-height: 650px) and (min-width: 601px) {

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Aktivitas - SIM Arsip')
+@section('title', 'Riwayat Aktivitas - ARUNA')
 
 @section('content')
 <div style="display: flex; flex-direction: column; gap: 20px;">

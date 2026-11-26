@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#050d1f">
-    <title>Masuk · SIM Arsip Kementerian Perhubungan Laut</title>
+    <title>Masuk · ARUNA — Arsip Unggulan Nasional</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,13 +64,18 @@
             <span data-theme-label>Mode terang</span>
         </button>
         <div class="brand">
-            <span class="brand-mark"><img src="{{ asset('images/logo.png') }}" alt=""></span>
+            <span class="brand-mark"><img src="{{ asset('images/logo.png') }}" alt="Lambang jangkar Kementerian Perhubungan Laut"></span>
             <span class="brand-name"><span>KEMENTERIAN</span>Perhubungan Laut</span>
+        </div>
+        <div class="product-brand" aria-label="ARUNA, Arsip Unggulan Nasional">
+            <span class="product-brand-name">ARUNA</span>
+            <span class="product-brand-expansion">ARSIP UNGGULAN NASIONAL</span>
+            <span class="product-brand-tagline">Sistem Informasi Arsip Digital</span>
         </div>
         <div class="eyebrow">SISTEM INFORMASI ARSIP</div>
         <header class="form-header">
-            <h1>Selamat datang</h1>
-            <p>Masuk untuk mengakses arsip kedinasan secara aman dan terintegrasi.</p>
+            <h1>Selamat Datang</h1>
+            <p>Akses pengelolaan arsip digital secara aman, terintegrasi, dan efisien.</p>
         </header>
 
         @if($errors->any())

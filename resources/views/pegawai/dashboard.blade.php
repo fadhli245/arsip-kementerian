@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Pegawai - SIM Arsip Kementerian Perhubungan Laut')
+@section('title', 'Dasbor Pegawai · ARUNA')
 
 @push('styles')
     @vite(['resources/css/pegawai-dashboard.css', 'resources/js/pegawai-dashboard.js'])

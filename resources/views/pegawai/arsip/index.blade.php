@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Cari Arsip Dokumen - SIM Arsip')
+@section('title', 'Cari Arsip Dokumen - ARUNA')
 
 @section('content')
 <style>
